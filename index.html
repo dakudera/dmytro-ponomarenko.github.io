@@ -1,60 +1,706 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Dmytro Ponomarenko — Java backend engineering, fintech and software architecture portfolio." name="description"/><title>Dmytro Ponomarenko | Engineering Portfolio</title><style>
-:root{color-scheme:dark;--bg:#101419;--panel:#171e26;--line:#303b48;--text:#e7edf5;--muted:#9aaabb;--accent:#69dfbd}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}body.light{color-scheme:light;--bg:#f4f7fa;--panel:#fff;--line:#d3dce5;--text:#172431;--muted:#526477;--accent:#087b60}main,nav,footer{max-width:1080px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:14px}nav strong{margin-right:auto}a{color:var(--accent);text-decoration:none}nav a{color:var(--muted)}button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}button:hover,button.active{border-color:var(--accent);color:var(--accent)}section{padding:45px 0;scroll-margin-top:90px}h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-.055em;margin:20px 0}h2{font-size:30px;letter-spacing:-.035em;margin:0 0 22px}h3{margin:0 0 8px}p{color:var(--muted);margin:8px 0 16px}.mono,.eyebrow{font:13px/1.5 monospace;color:var(--accent);letter-spacing:.08em}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding-block:75px}.panel,article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{font:13px monospace;border:1px solid var(--line);border-radius:5px;padding:6px 9px;color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.primary{background:var(--accent);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:700}details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}summary{cursor:pointer;color:var(--accent)}.timeline{border-left:2px solid var(--line);padding-left:24px}.timeline article{margin-bottom:16px}footer{border-top:1px solid var(--line);color:var(--muted)}[hidden]{display:none!important}@media(max-width:700px){.hero,.grid{grid-template-columns:1fr}.hero{padding-block:35px}nav{gap:12px}nav strong{width:100%}}@media print{header,.actions,.filters,footer{display:none}body{--bg:white;--panel:white;--text:black;--muted:#333;--line:#ccc;--accent:#16644f}section{padding:16px 0}.hero{padding:0;grid-template-columns:1fr}.hero .panel{display:none}article{break-inside:avoid}}
-
-.hero .panel{background:linear-gradient(145deg,var(--panel),var(--bg));box-shadow:0 18px 60px #0002}.timeline article{position:relative}.timeline article:before{content:"";position:absolute;left:-32px;top:30px;width:12px;height:12px;border:2px solid var(--bg);border-radius:50%;background:var(--accent)}.timeline article:first-child{border-color:var(--accent)}.timeline article .tags{margin-top:16px}#skills article:first-child{grid-column:1/-1}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.actions{align-items:center}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{details{display:block}details:not([open])>*:not(summary){display:block}}
-
-.hero{position:relative;isolation:isolate;display:block;overflow:hidden;min-height:440px}.hero>div{position:relative;z-index:1;max-width:660px}.architecture-bg{position:absolute;z-index:0;right:-45px;top:50%;transform:translateY(-50%);width:58%;height:auto;color:var(--accent);opacity:.24;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 90%,transparent 100%)}body.light .architecture-bg{opacity:.19}@media(max-width:700px){.hero{min-height:0}.architecture-bg{width:100%;right:-30%;opacity:.10;mask-image:linear-gradient(90deg,transparent,#000)}body.light .architecture-bg{opacity:.09}}@media print{.architecture-bg{display:none}.hero{min-height:0}}
-
-.experience-details summary{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;list-style:none}.experience-details summary::-webkit-details-marker{display:none}.experience-details summary:after{content:"+";font-size:18px;line-height:1}.experience-details[open] summary:after{content:"−"}.experience-details summary:hover{border-color:var(--accent)}.experience-details .open-label,.experience-details[open] .closed-label{display:none}.experience-details[open] .open-label{display:inline}.detail-body{padding-top:16px}.detail-body h4{margin:12px 0 6px;font-size:14px;color:var(--text)}.detail-body ul{padding-left:20px;color:var(--muted)}.detail-body li{margin:7px 0}.company-record{margin:24px 0 0 26px}.employment-period{border-left:2px solid var(--line);padding-left:14px;margin:14px 0}@media print{.experience-details summary{display:none}.experience-details .detail-body{display:block}}
-/* Keep engineering case cards at their intrinsic height. */
-#cases .grid { align-items: start; }
-
-/* Interactive architecture explorer */
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;overflow:visible;align-items:center;padding-block:60px}
-.hero>div{max-width:none;min-width:0}.hero h1{font-size:clamp(40px,5.2vw,68px)}
-.hero .architecture-demo{position:relative;z-index:1;background:linear-gradient(145deg,var(--panel),var(--bg));border:1px solid var(--line);border-radius:14px;padding:18px;align-self:center}
-.architecture-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.architecture-toolbar>.mono{font-size:10px}.architecture-tabs{display:flex;gap:4px}.architecture-tabs button{font-size:11px;padding:6px 8px}.architecture-tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
-.architecture-map{display:block;width:100%;height:auto;margin:12px 0;color:var(--accent)}.architecture-link{fill:none;stroke:var(--line);stroke-width:2}.architecture-pulse{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:4 24;animation:architecture-flow 3s linear infinite;opacity:.65}.architecture-node{cursor:pointer;outline:none}.architecture-node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:stroke .2s,fill .2s}.architecture-node:hover rect,.architecture-node:focus-visible rect,.architecture-node[aria-pressed="true"] rect{stroke:var(--accent)}.architecture-node text{fill:var(--text);font:12px system-ui,sans-serif;pointer-events:none}.architecture-node .node-subtitle{fill:var(--muted);font:9px monospace}.architecture-boundary{fill:none;stroke:var(--accent);stroke-dasharray:4 5;opacity:.45}.architecture-caption{fill:var(--muted);font:10px monospace}.architecture-note{border-top:1px solid var(--line);padding-top:12px;min-height:106px}.architecture-note strong{font-size:14px;color:var(--accent)}.architecture-note p{font-size:12px;line-height:1.6;margin:5px 0 0}
-@keyframes architecture-flow{to{stroke-dashoffset:-56}}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero>div:first-child{max-width:660px}.hero .architecture-demo{width:100%;max-width:600px}.hero h1{font-size:clamp(40px,7vw,76px)}}
-@media(max-width:400px){.hero .architecture-demo{padding:12px}.architecture-toolbar{gap:8px}.architecture-note{min-height:120px}}
-@media(prefers-reduced-motion:reduce){.architecture-pulse{animation:none}.architecture-node rect{transition:none}}
-@media print{.hero{display:block}.hero .architecture-demo{display:none}}
-</style><link rel="stylesheet" href="interactions.css"/></head><body><header><nav><strong class="mono">ENGINEERING / PORTFOLIO</strong><a href="#about">About</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#cases">Cases</a><button aria-label="Toggle color theme" id="theme">☀ Theme</button></nav></header><main><section class="hero" id="about"><div><div class="eyebrow">BACKEND ENGINEERING · SYSTEM DESIGN</div><h1>Building systems.<br/>Not just APIs.</h1><h3>Dmytro Ponomarenko</h3><div class="mono">JAVA BACKEND ENGINEER · DNIPRO, UKRAINE</div><p>Java backend engineer focused on maintainable architectures, financial systems and reliable integrations. Interested in technical leadership and architectural decision-making.</p><div class="actions"><a class="primary" href="#cases">Explore engineering cases</a><a href="https://www.linkedin.com/in/dmytro-ponomarenko-849b18192/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href="mailto:d.ponomarenkoa@gmail.com">Email ↗</a><button id="print">Print / Save PDF</button></div></div><div class="architecture-demo" aria-label="Interactive backend architecture">
-<div class="architecture-toolbar"><span class="mono">SYSTEM TOPOLOGY</span><div class="architecture-tabs" role="group" aria-label="Architecture type"><button type="button" data-architecture="monolith" aria-pressed="true">Monolith</button><button type="button" data-architecture="microservices" aria-pressed="false">Microservices</button></div></div>
-<svg class="architecture-map" viewBox="0 0 520 390" role="group" aria-label="Backend components and request flow"></svg>
-<div class="architecture-note" aria-live="polite"><strong id="architecture-title">Modular monolith</strong><p id="architecture-description">One application deployment with explicit domain boundaries. Select a component to explore its role.</p></div>
-</div></section><section id="experience"><div class="eyebrow">01 / EXPERIENCE</div><h2>Engineering journey</h2><div class="timeline"><article><div class="mono">CURRENT PROJECT · FINTECH</div><h3>Java Backend Engineer — Fintech</h3><p>Modular architecture, financial domain boundaries, payment integrations, requirements, planning and customer demonstrations.</p><div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">AWS RDS</span><span class="tag">AWS SQS</span><span class="tag">AWS ECS</span><span class="tag">AWS EC2</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div><details class="experience-details"><summary><span class="closed-label">View details</span><span class="open-label">Hide details</span></summary><div class="detail-body"><h4>Project overview</h4><p>A fintech platform supporting financial operations and external payment integrations.</p><h4>My contributions</h4><ul><li>Designed and evolved a modular monolith with explicit domain boundaries and database schema isolation.</li><li>Developed financial functionality and integrated external payment and KYC providers.</li><li>Refactored components to reduce coupling between application areas.</li><li>Used Prometheus and Grafana to monitor production application health, JVM heap usage and request traffic.</li><li>Gathered requirements, planned technical work and conducted customer demonstrations.</li></ul></div></details></article><article><div class="mono">STARTED MAY 2025</div><h3>Python Software Engineer</h3><p>Enterprise management system: Django, PostgreSQL, AWS, hierarchical RBAC and certification workflows.</p><details class="experience-details"><summary><span class="closed-label">View details</span><span class="open-label">Hide details</span></summary><div class="detail-body"><h4>Project overview</h4><p>An enterprise management platform with employee training and certification workflows.</p><h4>My contributions</h4><ul><li>Designed and developed backend functionality using Django and PostgreSQL.</li><li>Implemented hierarchical role-based access control.</li><li>Automated certification workflows and built employee administration tools.</li><li>Deployed application components on AWS.</li></ul><h4>Technology &amp; focus</h4><div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">AWS ECS</span><span class="tag">S3</span><span class="tag">EC2</span></div></div></details></article><article><div class="mono">FEB 2024 – MAY 2025</div><h3>Freelance Software Engineer</h3><p>AI-based backend services for document and image generation, data processing and AWS deployments.</p><details class="experience-details"><summary><span class="closed-label">View details</span><span class="open-label">Hide details</span></summary><div class="detail-body"><h4>Project overview</h4><p>Backend services integrating AI models for document and image generation.</p><h4>My contributions</h4><ul><li>Designed server-side architecture for AI integrations.</li><li>Developed backend modules for high-throughput data processing.</li><li>Deployed and optimized models on AWS infrastructure.</li></ul><h4>Technology &amp; focus</h4><div class="tags"><span class="tag">AI integration</span><span class="tag">AWS</span><span class="tag">Backend development</span></div></div></details></article><article><div class="mono">NOV 2019 – FEB 2024 · FULL-TIME</div><div class="mono">NOV 2024 – MAY 2025 · PART-TIME</div><h3>Java Software Engineer — NEOBANK / MustPay</h3><p>Online banking microservices, KYC document recognition, CI/CD and performance improvements.</p><details class="experience-details"><summary><span class="closed-label">View details</span><span class="open-label">Hide details</span></summary><div class="detail-body"><h4>Project overview</h4><p>Online banking services supporting document generation and data management.</p><h4>My contributions</h4><ul><li>Built and maintained banking microservices.</li><li>Integrated image recognition models for KYC document analysis.</li><li>Contributed to CI/CD and improved code performance and infrastructure reliability.</li></ul><h4>Part-time project — Document Management System</h4><p>Developed backend and frontend functionality for a document management application.</p><ul><li>Built Spring Boot REST APIs for document creation and retrieval.</li><li>Implemented an Angular administration dashboard for managing and monitoring generated documents.</li></ul><h4>Technology &amp; focus</h4><div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Angular</span><span class="tag">Microservices</span><span class="tag">KYC</span><span class="tag">CI/CD</span></div></div></details></article><article><div class="mono">JUL 2018 – OCT 2019</div><h3>Electronic Hospital</h3><p>Corporate web solutions for hospital workflows and backend data management.</p><details class="experience-details"><summary><span class="closed-label">View details</span><span class="open-label">Hide details</span></summary><div class="detail-body"><h4>Project overview</h4><p>Corporate web solutions for digitizing hospital workflows.</p><h4>My contributions</h4><ul><li>Developed web solutions to improve workflow digitization and data accessibility.</li><li>Improved information storage and backend data handling.</li></ul><h4>Technology &amp; focus</h4><div class="tags"><span class="tag">Web development</span><span class="tag">Backend development</span></div></div></details></article></div></section><section id="stack"><div class="eyebrow">02 / TOOLKIT</div><h2>Technology stack</h2><p>Core engineering skills, commercial tools and ongoing technical exploration.</p><div class="grid" id="skills"></div></section><section id="cases"><div class="eyebrow">03 / SELECTED ENGINEERING CASES</div><h2>Decisions &amp; trade-offs</h2><p>Conceptual, anonymized examples of engineering work.</p><div class="actions filters" id="filters" style="margin-bottom:18px"><button class="active" data-filter="All">All</button><button data-filter="Architecture">Architecture</button><button data-filter="Integration">Integration</button><button data-filter="Infrastructure">Infrastructure</button></div><div class="grid" id="projects"></div></section><section id="education"><div class="eyebrow">04 / EDUCATION</div><h2>Education</h2><div class="grid"><article><div class="mono">2016 – 2020</div><h3>Oles Honchar Dnipro National University</h3><p>Faculty of Physics, Electronics and Computer Systems</p></article><article><div class="mono">2018</div><h3>World ORT</h3><p>Professional programming — Java</p></article></div></section></main><footer><a href="https://www.linkedin.com/in/dmytro-ponomarenko-849b18192/" rel="noopener noreferrer" target="_blank">Connect on LinkedIn ↗</a> · <a href="mailto:d.ponomarenkoa@gmail.com">d.ponomarenkoa@gmail.com</a><br/>Engineering portfolio · <span id="year"></span></footer><script>
-const skills={'Core expertise':['Java','Spring Boot','PostgreSQL','REST APIs','System design','Modular architecture','Event-driven architecture','Monolithic architecture','Microservices'],'Commercial experience':['Python','Django','Angular','Redis','MongoDB','Hibernate','SQLAlchemy','RabbitMQ','AWS RDS','AWS SQS','AWS ECS','AWS EC2','AWS S3','AWS Lambda','DigitalOcean','Heroku','Docker','CI/CD','Prometheus','Grafana'],'Security & Access Control':['JWT','Keycloak','RBAC','Hierarchical RBAC'],'Currently exploring':['Kubernetes','AWS CDK','Spring Cloud','Distributed systems patterns']};const cases=[{type:'Architecture',title:'Monolithic and microservice architectures',desc:'Commercial experience with both monolithic applications and distributed microservices.',decision:'Evaluate architecture against domain boundaries, deployment needs, scaling requirements and operational complexity. Monoliths simplify coordination; microservices enable independent deployment and scaling.',trade:'Distributed services introduce network failures, consistency challenges and operational overhead; monoliths require careful internal boundaries.'},{type:'Architecture',title:'Modular monolith',desc:'Domain isolation without premature distributed complexity.',decision:'Use explicit module boundaries and separate database schemas. Avoid cross-module database dependencies where possible.',trade:'Simpler deployment and transactions, but module boundaries require ongoing discipline.'},{type:'Architecture',title:'Notification domain separation',desc:'Separate shared notification data from delivery infrastructure.',decision:'Extract shared domain and persistence contracts so back-office functionality does not depend on front-office delivery internals.',trade:'Improved dependency direction with additional module contracts to maintain.'},{type:'Integration',title:'Reliable event-driven integrations',desc:'Resilient payment integrations through asynchronous messaging and workload distribution.',decision:'Designed event-driven integration flows using provider adapters and message brokers. Queue incoming webhooks for asynchronous processing to decouple ingestion from business logic, reduce the risk of event loss, absorb traffic spikes and distribute processing workloads. Design for retries and idempotency.',trade:'Improved resilience and scalability at the cost of eventual consistency, messaging infrastructure and more complex error handling.'},{type:'Infrastructure',title:'Infrastructure as code',desc:'Explore repeatable cloud deployments using AWS CDK.',decision:'Describe infrastructure in code and review deployment diffs before applying changes.',trade:'Reproducibility improves, while IAM and cloud cost management remain important.'},{type:'Infrastructure',title:'Cloud hosting and application deployment',desc:'Experience with AWS, DigitalOcean and Heroku.',decision:'Worked with different cloud hosting platforms. Evaluate managed application hosting versus virtual machines and cloud services based on deployment simplicity, infrastructure control and workload needs.',trade:'Managed platforms reduce operational effort, while infrastructure-level services offer more control at the cost of additional maintenance.'},{type:'Infrastructure',title:'Observability & production monitoring',desc:'Production monitoring with Prometheus and Grafana.',decision:'Use production metrics and dashboards to assess application health, analyze JVM heap utilization and request traffic, and investigate performance concerns.',trade:'Greater visibility into runtime behavior, with additional monitoring overhead and the need to interpret metrics in context.'}];document.querySelector('#skills').innerHTML=Object.entries(skills).map(([k,v])=>`<article><h3>${k}</h3>${k==='Security & Access Control'?'<p>Experience with JWT-based authentication in Java applications, Keycloak, and role-based access control, including hierarchical roles.</p>':''}<div class="tags">${v.map(x=>`<span class="tag">${x}</span>`).join('')}</div></article>`).join('');document.querySelector('#projects').innerHTML=cases.map(c=>`<article data-type="${c.type}"><div class="mono">${c.type}</div><h3>${c.title}</h3><p>${c.desc}</p><details><summary>Explore decision</summary><p><strong>Approach:</strong> ${c.decision}</p><p><strong>Trade-off:</strong> ${c.trade}</p></details></article>`).join('');document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('[data-type]').forEach(x=>x.hidden=b.dataset.filter!=='All'&&x.dataset.type!==b.dataset.filter)});document.querySelector('#theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{if(localStorage.getItem('theme')==='light')document.body.classList.add('light')}catch{}document.querySelector('#print').onclick=()=>window.print();document.querySelector('#year').textContent=new Date().getFullYear();
-
-
-const topology = {
- monolith: { title:'Modular monolith', description:'One application deployment with explicit domain boundaries. Select a component to explore its role.',
- nodes:[['lb',190,12,140,44,'Load balancer','HTTPS / routing'],['app',105,104,310,64,'Java · Spring Boot','Payments  /  Accounts  /  Notifications'],['db',20,239,140,48,'PostgreSQL','domain schemas'],['cache',190,239,140,48,'Redis','cache / TTL'],['broker',360,239,140,48,'Message broker','RabbitMQ / AWS SQS'],['worker',360,329,140,44,'Async worker','background tasks']],
- paths:['M260 56V104','M260 168V202H90V239','M260 168V239','M260 202H430V239','M430 287V329'], boundary:[85,82,350,106,'ONE APPLICATION DEPLOYMENT'] },
- microservices: { title:'Microservices', description:'Independently deployed services own their data and exchange events through a broker. Select a component to explore its role.',
- nodes:[['lb',190,12,140,44,'Load balancer','route requests'],['payments',15,108,150,48,'Payments service','Java / Spring Boot'],['accounts',185,108,150,48,'Accounts service','Java / Spring Boot'],['notifications',355,108,150,48,'Notifications service','Java / Spring Boot'],['paymentdb',15,206,150,44,'Payments DB','PostgreSQL'],['accountdb',185,206,150,44,'Accounts DB','PostgreSQL'],['cache',355,206,150,44,'Redis','cache / TTL'],['broker',130,321,260,48,'Message broker','RabbitMQ / AWS SQS']],
- paths:['M260 56V80H90V108','M260 80V108','M260 80H430V108','M90 156V206','M260 156V206','M430 156V206','M90 156V180H175V290H210V321','M260 156V180H345V290H310V321','M390 345H515V180H430V156'] }
-};
-const componentNotes = {
- lb:['Load balancer','Distributes incoming HTTP requests across application instances. In the service view, routing rules select the target service.'],
- app:['Modular monolith','Payments, accounts and notifications run in one application. Modules keep explicit contracts and separate domain schemas.'],
- db:['PostgreSQL','Persistent financial data with transactions. Domain schemas help keep module ownership explicit.'],
- cache:['Redis','Caches frequently accessed data with expiration. PostgreSQL remains the source of truth for financial records.'],
- broker:['RabbitMQ / AWS SQS','Alternative messaging options: RabbitMQ routes messages through exchanges and queues; SQS provides managed queues. Consumers handle retries and duplicate delivery.'],
- worker:['Async worker','Processes queued background tasks outside the HTTP request path. Can run as a separate worker process.'],
- payments:['Payments service','Owns payment workflows and payment data. Publishes events for other services through the message broker.'],
- accounts:['Accounts service','Owns account data and exposes an explicit service contract. Deploys independently from payment processing.'],
- notifications:['Notifications service','Consumes domain events and handles notification delivery independently of the originating request.'],
- paymentdb:['Payments database','Owned by the payments service. Other services access payment data through contracts rather than shared tables.'],
- accountdb:['Accounts database','Owned by the accounts service. Cross-service workflows require explicit consistency and failure handling.']
-};
-const architectureMap=document.querySelector('.architecture-map');
-function selectComponent(id){const [title,description]=componentNotes[id];document.querySelector('#architecture-title').textContent=title;document.querySelector('#architecture-description').textContent=description;architectureMap.querySelectorAll('.architecture-node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.component===id)))}
-function renderArchitecture(kind){const model=topology[kind];document.querySelectorAll('[data-architecture]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.architecture===kind)));document.querySelector('#architecture-title').textContent=model.title;document.querySelector('#architecture-description').textContent=model.description;
- architectureMap.innerHTML=(model.boundary?`<rect class="architecture-boundary" x="${model.boundary[0]}" y="${model.boundary[1]}" width="${model.boundary[2]}" height="${model.boundary[3]}" rx="12"/><text class="architecture-caption" x="95" y="77">${model.boundary[4]}</text>`:'')+model.paths.map(d=>`<path class="architecture-link" d="${d}"/><path class="architecture-pulse" d="${d}"/>`).join('')+model.nodes.map(([id,x,y,w,h,title,subtitle])=>`<g class="architecture-node" data-component="${id}" role="button" tabindex="0" aria-label="${title}: ${subtitle}" aria-pressed="false"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/><text text-anchor="middle" x="${x+w/2}" y="${y+h/2-2}">${title}</text><text class="node-subtitle" text-anchor="middle" x="${x+w/2}" y="${y+h/2+13}">${subtitle}</text></g>`).join('');
- architectureMap.querySelectorAll('.architecture-node').forEach(n=>{n.addEventListener('click',()=>selectComponent(n.dataset.component));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectComponent(n.dataset.component)}})});
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dmytro Ponomarenko — Java backend engineering, fintech and software architecture portfolio.">
+<title>Dmytro Ponomarenko | Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#000;--black:#232323;--dim:#191919;--white:#fff;--off:#f1eee7;--dark-grey:#5b5a56;--ghost:#dedede;--mid:#cbcbcb;--accent:#ff9100;
+  --sans:"Geist",ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,"Courier New",monospace;
+  --px:16px;
+  --cap10:clamp(12px,.2vw + 11px,14px);--cap20:clamp(14px,.2vw + 12px,16px);--body10:clamp(14px,.2vw + 12px,16px);--body20:clamp(14px,.35vw + 12px,18px);
+  --h10:clamp(32px,1.6vw + 22px,48px);--h20:clamp(40px,3.4vw + 12px,80px);--display:clamp(168px,13vw + 60px,280px);
+  --bars:"|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A";
+  --dash:"------------------------------------------------------------------------------------------------------------------------------------------------";
+  --dots:"................................................................................................................................................";
 }
-document.querySelectorAll('[data-architecture]').forEach(b=>b.addEventListener('click',()=>renderArchitecture(b.dataset.architecture)));renderArchitecture('monolith');
-</script><script src="interactions.js"></script></body></html>
+@media(min-width:1024px){:root{--px:80px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--black);font:400 var(--body10)/1.25 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{cursor:pointer}
+[hidden]{display:none!important}
+::selection{background:var(--accent);color:#000}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font-family:var(--mono);text-transform:uppercase}
+.cap10{font-size:var(--cap10)}.cap20{font-size:var(--cap20)}
+.h10{font:500 var(--h10)/1.1 var(--sans);text-wrap:balance;white-space:pre-line}
+.grey{color:var(--dark-grey)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;padding-inline:var(--px)}
+.grid>*{min-width:0}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}.c5{grid-column:span 5}.c6r{grid-column:7/span 6}}
+.print-only{display:none}
+
+/* odometer letters */
+.odo{display:inline-flex}
+.odo i{display:inline-block;height:1em;line-height:1em;overflow:hidden;font-style:normal;white-space:pre}
+.odo b{display:flex;flex-direction:column;font-weight:inherit;transition:transform .52s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--i)*28ms)}
+.odo b span{display:block;height:1em;line-height:1em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){[data-odo]:hover .odo b{transform:translateY(-5em)}}
+
+/* ---------- site chrome ---------- */
+.chrome{transition:opacity .35s,transform .35s cubic-bezier(.23,1,.32,1)}
+body.ide-on .chrome{opacity:0;pointer-events:none!important}
+body.ide-on .nav{transform:translateY(-110%)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:flex-start;padding:8px;pointer-events:none}
+@media(min-width:1024px){.nav{justify-content:center;padding:16px}}
+.nav-shell{pointer-events:auto;border-radius:8px;padding:4px;background:var(--black);box-shadow:0 8px 20px -6px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.1)}
+body.ide-on .nav-shell{pointer-events:none}
+.nav ul{display:flex;align-items:center;font-size:var(--cap10)}
+.logo{display:block;width:30px;height:30px;margin-right:4px;border-radius:2px;background:repeating-linear-gradient(135deg,#fff 0 1.5px,transparent 1.5px 4px);-webkit-mask:radial-gradient(circle at 78% 78%,transparent 7px,#000 7.5px);mask:radial-gradient(circle at 78% 78%,transparent 7px,#000 7.5px)}
+.nav li a.l{display:flex;height:30px;align-items:center;padding:0 12px;white-space:nowrap;color:rgba(255,255,255,.55);transition:color .3s;position:relative}
+.nav li a.l:hover{color:#fff}
+.nav li a.l.dot::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+@media(max-width:1023px){.nav li.h{display:none}}
+.corner{position:fixed;right:8px;bottom:8px;z-index:40;display:inline-flex;flex-direction:column;align-items:flex-end;color:var(--ghost);font-size:var(--cap10)}
+@media(min-width:1024px){.corner{right:16px;bottom:16px}}
+.corner .lab{background:currentColor;border-radius:4px;padding:3px 7px}
+.corner .lab>*,.corner .ico>*{color:var(--black)}
+.corner .cv{display:flex;height:6px;width:28px;margin:-1px 10px -1px 0}
+.corner .cv i{background:currentColor;height:100%}
+.corner .cv i:nth-child(1){width:4px;clip-path:path("M0 0H4V6H0V5C1.1046 5 2 4.1046 2 3C2 1.8954 1.1046 1 0 1Z")}
+.corner .cv i:nth-child(2){flex:1;margin:0 -1px}
+.corner .cv i:nth-child(3){width:4px;clip-path:path("M0 0H4V1C2.8954 1 2 1.8954 2 3C2 4.1046 2.8954 5 4 5V6H0Z")}
+.corner .ico{width:48px;height:48px;border-radius:4px;background:currentColor;display:grid;place-items:center;font-size:16px}
+.mm{display:none}
+@media(min-width:1024px){
+  .mm{display:block;position:fixed;top:16px;right:16px;z-index:40;width:96px;height:54px;border-radius:4px;background:var(--dim);box-shadow:0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+  .mm i{position:absolute;left:0;right:0}
+  .mm .v{border:1px solid var(--accent);background:rgba(255,145,0,.18);z-index:1}
+}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;font-family:var(--mono);font-size:var(--body10);text-transform:uppercase;white-space:nowrap;color:var(--black)}
+.btn>.t{display:inline-flex;height:48px;align-items:center;padding:0 24px;border-radius:8px;background:currentColor}
+.btn>.t>*{color:#fff}
+.btn.sec{color:var(--ghost)}.btn.sec>.t>*{color:var(--black)}
+.conn{display:flex;flex-direction:column;width:6px;height:26px;margin:0 -1px}
+.conn i{display:block;background:currentColor;width:100%}
+.conn i:nth-child(1){height:4px;clip-path:path("M0 0H1C1 1.1046 1.8954 2 3 2C4.1046 2 5 1.1046 5 0H6V4H0Z")}
+.conn i:nth-child(2){flex:1;margin:-1px 0}
+.conn i:nth-child(3){height:4px;clip-path:path("M0 0H6V4H5C5 2.8954 4.1046 2 3 2C1.8954 2 1 2.8954 1 4H0Z")}
+.ping{position:absolute;top:8px;right:8px;width:6px;height:6px}
+.ping::before,.ping::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent)}
+.ping::before{animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,to{transform:scale(2.6);opacity:0}}
+
+/* ---------- hero + dive ---------- */
+.stage{position:relative;isolation:isolate;background:var(--off);display:grid;grid-template-rows:auto 80vh;--a:0}
+.copy{display:flex;flex-direction:column;padding:160px var(--px) 48px}
+.copy h1{font:500 var(--h20)/1 var(--sans);text-wrap:balance;white-space:pre-line;margin:20px 0 32px}
+.copy .lead{font-size:var(--body20);color:var(--dark-grey);max-width:34em;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.fig{position:relative;overflow:hidden;background:var(--black)}
+.fig canvas{position:absolute;inset:0;display:block}
+#ascii{transform-origin:50% 46%;will-change:transform,opacity}
+.cue{display:none}
+@media(min-width:1024px){
+  .dive{height:300svh;position:relative;z-index:2;pointer-events:none}.stage{pointer-events:auto}
+  .stage{position:sticky;top:0;height:100svh;grid-template-rows:1fr;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 16px;overflow:hidden}
+  .copy{grid-column:span 5;justify-content:center;padding:64px 0 64px var(--px);transform:translateX(calc(var(--a)*-96px));opacity:calc(1 - var(--a)*1.5)}
+  .fig{position:absolute;inset:0;z-index:1;clip-path:inset(0 0 0 calc((1 - var(--a))*50.5%))}
+  .cue{position:absolute;left:var(--px);bottom:48px;display:flex;align-items:center;gap:10px;color:var(--dark-grey);transform:translateX(calc(var(--a)*-96px));opacity:calc(1 - var(--a)*1.5)}
+  .cue:hover{color:var(--black)}
+  .rings{position:relative;width:20px;height:20px;color:var(--black)}
+  .rings i{position:absolute;inset:8px;border:1px dotted currentColor;border-radius:50%;opacity:0;animation:ring 2.4s linear infinite}
+  .rings i:nth-child(2){animation-delay:-.8s}.rings i:nth-child(3){animation-delay:-1.6s}
+  .rings::after{content:"";position:absolute;top:50%;left:50%;width:2px;height:2px;margin:-1px;background:currentColor}
+  @keyframes ring{0%{inset:8px;opacity:0}33%{opacity:.8}66%{opacity:.8}to{inset:-2.5px;opacity:0}}
+}
+
+/* ---------- experience (printed ledger) ---------- */
+.est{background:var(--off);padding-block:72px;position:relative}
+#experience{position:absolute;top:0}
+.pin .est{padding:0}
+.pin .est-in{position:sticky;top:0;height:100svh;overflow:hidden}
+.pin .est .grid{height:100%}
+.pin .est .side{position:static;align-self:stretch;height:100%;padding:21svh 0 9svh;gap:20px}
+.pin .est .side>div:last-child{margin-top:auto}
+.pin .big{font-size:min(var(--display),30svh)}
+.pin .lcol{position:relative;height:100%;overflow:hidden;background:var(--off);-webkit-mask-image:linear-gradient(transparent 80px,#000 190px);mask-image:linear-gradient(transparent 80px,#000 190px)}
+.pin .lcol .ledger{position:absolute;top:0;left:0;right:0;will-change:transform;background:var(--off)}
+.pin .est h2{font-size:min(var(--h10),3.05vw)}
+@media(min-width:1024px){.est{padding-block:140px 200px}.est .side{position:sticky;top:120px;align-self:start}}
+.side{display:flex;flex-direction:column;gap:24px}
+.side .lead{font-size:var(--body20);color:var(--dark-grey);max-width:440px}
+.big{font:500 var(--display)/.82 var(--sans);letter-spacing:-.045em;display:flex;margin:24px 0 0 -10px;font-variant-numeric:tabular-nums}
+.bigcap{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.chip{font-size:var(--cap10);line-height:1;letter-spacing:.025em;padding:4px 6px;border-radius:4px;background:color-mix(in srgb,currentColor 10%,transparent)}
+.ledger{position:relative;font:400 var(--body10)/1.6 var(--mono);max-width:62ch;width:100%;margin-inline:auto}
+.rule{display:flex;opacity:.35}.rule::before,.rule::after{content:"+"}
+.rule span{flex:1;min-width:0;overflow:hidden;white-space:nowrap}.rule span::before{content:var(--dash)}
+.blk{position:relative;padding:1.6em 3ch}
+.blk::before,.blk::after{content:var(--bars);white-space:pre;position:absolute;top:0;bottom:0;overflow:hidden;opacity:.35}
+.blk::before{left:0}.blk::after{right:0}
+.row{display:flex;align-items:baseline;gap:1ch;text-transform:uppercase}
+.row>span:last-child{text-align:right;white-space:nowrap}
+.row.g{color:var(--dark-grey)}
+.row.b{font-weight:500}
+.ld{flex:1;min-width:2ch;overflow:hidden;white-space:nowrap;opacity:.35;font-style:normal}.ld::before{content:var(--dots)}
+.blk p{color:var(--dark-grey);margin-top:1.6em}
+.blk .tg{text-transform:uppercase;margin-top:1.6em}
+.now::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:1ch;vertical-align:.12em}
+details{margin-top:1.6em}
+summary{list-style:none;cursor:pointer;text-transform:uppercase;display:inline-flex;gap:1ch}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"[+]"}details[open] summary::before{content:"[-]"}
+summary:hover{color:var(--accent)}
+details[open] .c,details:not([open]) .o{display:none}
+.det h4{font:500 1em/1.6 var(--mono);text-transform:uppercase;margin-top:1.6em}
+.det p{margin-top:0}
+.det li{color:var(--dark-grey);padding-left:3ch;position:relative}
+.det li::before{content:"->";position:absolute;left:0;opacity:.6}
+#bigN{display:inline-block;transition:opacity .18s}
+.sweep,.hi{position:absolute;left:-1ch;right:-1ch;top:0;pointer-events:none;opacity:0}
+.sweep{height:2px;background:var(--black)}
+.sweep i{position:absolute;top:-3px;width:3ch;height:8px;background:var(--black)}
+.hi{left:1ch;right:1ch;background:#fff;mix-blend-mode:difference}
+@media(max-width:600px){.blk{padding-inline:2ch}.row{flex-wrap:wrap}.ld{display:none}.row>span:last-child{margin-left:auto}}
+
+/* ---------- cases ---------- */
+.cases{position:relative;isolation:isolate;background:var(--dim);color:#fff;padding-block:72px 64px;min-height:100svh}
+@media(min-width:1024px){.cases{padding-block:160px}}
+.cases .bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cases .bg div{position:sticky;top:0;height:100svh;overflow:hidden;opacity:.3}
+.cases .bg canvas{position:absolute;inset:0}
+.cases .head{display:flex;flex-direction:column;gap:32px}
+.cases .head p{font-size:var(--body20);color:var(--ghost);max-width:34em}
+.filters{display:flex;flex-wrap:wrap;gap:4px}
+.filters button{font-size:var(--cap10);letter-spacing:.025em;padding:6px 8px;border-radius:4px;color:rgba(255,255,255,.4);transition:color .2s,background .2s}
+.filters button:hover{color:#fff}
+.filters button.active{background:rgba(255,255,255,.1);color:#fff}
+.clist{grid-column:1/-1;margin-top:80px;display:flex;flex-direction:column;gap:64px}
+.clist li{display:flex;flex-direction:column;gap:12px}
+@media(min-width:1024px){.clist li{max-width:50%}.clist li.m1{margin-left:20%}.clist li.m2{margin-left:40%}}
+.clist h3{font:400 var(--cap20)/1.25 var(--mono);text-transform:uppercase;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.clist p{color:var(--ghost);font-size:var(--body10)}
+.clist details{margin-top:4px;font-family:var(--mono);font-size:var(--cap10)}
+.clist .det{font-family:var(--sans);font-size:var(--body10);display:grid;gap:12px;margin-top:16px;padding-left:16px;border-left:1px dotted rgba(255,255,255,.35)}
+.clist .det h4{margin:0;font-size:var(--cap10);font-weight:400;color:rgba(255,255,255,.55)}
+.clist .det p{margin-top:-8px}
+
+/* ---------- stack: full-screen IDE ---------- */
+.repo-sec{background:var(--off);padding-block:80px}
+.repo-hold{position:relative;height:calc(100svh - 160px);padding-inline:var(--px);scroll-margin-top:80px}
+.repo-pin{height:100%;will-change:transform}
+.repo-frame{height:100%;padding:8px;border-radius:8px;background:var(--deep) repeating-conic-gradient(rgba(255,255,255,.22) 0% 25%,transparent 0% 50%) 0 0/4px 4px;box-shadow:0 10px 15px -3px rgba(0,0,0,.25),0 0 0 1px #000}
+@media(prefers-reduced-motion:no-preference){
+  .repo-hold{height:160svh;padding-inline:0;scroll-margin-top:-8px}
+  .repo-pin{position:sticky;top:-8px;margin-inline:-8px;height:calc(100svh + 16px);pointer-events:none}
+  .repo-pin.bleed{pointer-events:auto}.repo-pin.bleed .repo{border-radius:0}
+}
+.repo{background:#1a1a1a;color:rgba(255,255,255,.82);height:100%;display:flex;flex-direction:column;font-family:var(--mono);font-size:13px;position:relative;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.ide-bar{flex:none;height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#1e1e1e;border-bottom:1px solid rgba(255,255,255,.08)}
+.seg{display:flex;gap:2px;background:rgba(255,255,255,.06);padding:2px;border-radius:5px}
+.seg button{border-radius:3px;padding:3px 7px;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.4);white-space:nowrap}
+.seg button:hover{color:#fff}.seg button.active{background:rgba(255,255,255,.14);color:#fff}
+.ide-bar .ttl{position:absolute;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ide-bar .keys{margin-left:auto;display:flex;gap:6px}
+.kbd{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:4px;color:rgba(255,255,255,.45);font-size:11px}
+.kbd:hover{background:rgba(255,255,255,.1);color:#fff}
+.kbd svg{width:12px;height:12px}
+.kbd b{font-weight:400;border:1px solid rgba(255,255,255,.2);border-radius:3px;padding:0 4px;line-height:1.4}
+.ide-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:180px 1fr}
+@media(min-width:800px){.ide-body{grid-template-columns:300px 1fr;grid-template-rows:1fr}}
+@media(max-width:799px){.ide-bar .ttl{display:none}}
+.tree{overflow:auto;padding:10px 0;background:#1e1e1e;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+@media(min-width:800px){.tree{border-bottom:0;border-right:1px solid rgba(255,255,255,.08)}}
+.tree button{display:flex;width:100%;align-items:center;gap:7px;padding:4px 12px;text-align:left;text-transform:uppercase;letter-spacing:.03em;color:rgba(255,255,255,.62);white-space:nowrap}
+.tree button:hover{background:rgba(255,255,255,.05);color:#fff}
+.tree button.active{background:rgba(255,255,255,.1);color:#fff}
+.tree svg{width:13px;height:13px;flex:none;opacity:.75}
+.tree .chev{width:9px;height:9px;opacity:.5;transition:transform .15s}
+.tree .open>.chev{transform:rotate(90deg)}
+.tree .nochev{width:9px;flex:none}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.tabbar{flex:none;height:38px;display:flex;align-items:center;padding:0 16px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid rgba(255,255,255,.08);white-space:pre}
+.tabbar b{font-weight:400;color:rgba(255,255,255,.75)}
+.editor{flex:1;min-height:0;display:flex;background:#191919}
+.code{flex:1;min-width:0;margin:0;padding:16px 0 24px;font:400 13px/1.75 var(--mono);overflow:auto;counter-reset:ln;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.code .ln{display:block;padding:0 24px 0 62px;white-space:pre-wrap;overflow-wrap:anywhere;position:relative;min-height:1.75em}
+.code .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:38px;text-align:right;color:rgba(255,255,255,.26);user-select:none}
+.code .h{color:#8fb6f5}.code .k{color:var(--accent)}.code .c{color:rgba(255,255,255,.4)}.code .p{color:rgba(255,255,255,.45)}.code .q{color:#f0a45d}.code b{font-weight:700;color:#fff}
+.mini{flex:none;width:64px;border-left:1px solid rgba(255,255,255,.06);display:none}
+@media(min-width:800px){.mini{display:block}}
+.term{flex:none;border-top:1px solid rgba(255,255,255,.12);background:#1c1c1c;height:200px;display:flex;flex-direction:column}
+.term .th{flex:none;height:36px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.03em}
+.term .tb{flex:1;overflow:auto;padding:12px 16px;line-height:1.7;color:rgba(255,255,255,.5);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.term .tb .cmd{color:var(--accent)}.term .tb pre{margin:0;font:inherit;white-space:pre-wrap;color:rgba(255,255,255,.72)}
+.term form{display:flex;gap:1ch}
+.term input{flex:1;min-width:0;outline:0;color:var(--accent);caret-color:#fff}
+.term input::placeholder{color:rgba(255,255,255,.28)}
+.status{flex:none;height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#1e1e1e;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.4);font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.status i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:0 6px 1px 10px}
+.palette{position:absolute;z-index:3;top:46px;left:50%;transform:translateX(-50%);width:min(460px,90%);background:#262626;border:1px solid rgba(255,255,255,.16);border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.6);overflow:hidden}
+.palette input{width:100%;padding:10px 12px;outline:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.palette button{display:block;width:100%;text-align:left;padding:7px 12px;color:rgba(255,255,255,.7)}
+.palette button:hover,.palette button:first-of-type{background:rgba(255,255,255,.08);color:#fff}
+
+/* ---------- education + footer ---------- */
+.edu{background:var(--off);padding-block:72px}
+@media(min-width:1024px){.edu{padding-block:160px 120px}}
+footer{background:var(--off);color:var(--black);padding-block:48px 32px}
+.foot-top{align-items:end;padding-bottom:72px}
+.foot-top h2{margin-bottom:32px}
+.foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+@media(min-width:1024px){.foot-cols{grid-column:8/span 5;justify-content:flex-end}}
+.foot-cols h4{font:400 var(--cap10)/1.25 var(--mono);text-transform:uppercase;color:var(--dark-grey);margin-bottom:14px}
+.foot-cols li{margin-bottom:8px}
+.foot-cols a:hover{color:var(--dark-grey)}
+.foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px var(--px) 0;border-top:1px dotted rgba(35,35,35,.4);font-size:var(--cap10)}
+
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.23,1,.32,1),transform .9s cubic-bezier(.23,1,.32,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .dive{height:auto!important}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .ping::before,.rings i{animation:none}
+}
+@media print{
+  body{background:#fff}
+  .chrome,.fig,.cue,.acts,.cases .bg,.filters,.repo>*:not(.print-only),summary,.foot-cols,.foot-top .btn,.sweep,.hi{display:none!important}
+  .dive{height:auto!important}.repo-hold{height:auto!important;padding:0}.repo-sec{padding:0;background:#fff}.repo-pin{position:static!important;height:auto!important;margin:0!important;transform:none!important}.repo-frame{padding:0;background:none;box-shadow:none}.stage{position:static;height:auto;display:block;background:#fff}
+  .copy{padding:0 0 24px!important;transform:none!important;opacity:1!important}
+  .est,.edu,.cases,footer{background:#fff!important;color:#000!important;padding-block:20px!important;min-height:0}
+  .repo{position:static;background:#fff;color:#000;height:auto;box-shadow:none;display:block;padding:20px 0}
+  .grid{padding-inline:0;display:block}
+  .est .side{position:static}.big{font-size:72px;margin-left:0}
+  .cases .head p,.clist p{color:#333!important}.clist .det h4{color:#555}.clist li{max-width:none!important;margin-left:0!important}.clist{gap:20px;margin-top:24px}
+  .clist .det{border-color:#999}
+  .js .rv{opacity:1!important;transform:none!important}
+  .ledger{max-width:none}.ledger>div{clip-path:none!important}.blk{break-inside:avoid;padding-block:.8em}
+  .print-only{display:block;color:#000}.print-only h2{font:500 28px var(--sans);margin-bottom:8px}.print-only h4{font:500 13px var(--mono);text-transform:uppercase;margin:14px 0 4px}.print-only p{font:400 13px/1.5 var(--mono);color:#333}
+  .foot-top{padding-bottom:12px}.foot-bot{padding-inline:0}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav chrome"><nav aria-label="Primary"><div class="nav-shell">
+  <ul class="mono">
+    <li class="h"><a class="l" href="#experience" data-odo>Experience</a></li>
+    <li class="h"><a class="l dot" href="#cases" data-odo>Cases</a></li>
+    <li class="h"><a class="l" href="#stack" data-odo>Stack</a></li>
+    <li class="h"><a class="l" href="#education" data-odo>Education</a></li>
+    <li><a class="l" href="https://www.linkedin.com/in/dmytro-ponomarenko-849b18192/" target="_blank" rel="noopener noreferrer" data-odo>LinkedIn</a></li>
+  </ul>
+</div></nav></header>
+<div class="mm chrome" id="mm" aria-hidden="true"><i class="v"></i></div>
+<a class="corner mono chrome" href="https://www.linkedin.com/in/dmytro-ponomarenko-849b18192/" target="_blank" rel="noopener noreferrer" data-odo aria-label="Connect on LinkedIn">
+  <span class="lab"><span data-odo-t>Connect</span></span><span class="cv"><i></i><i></i><i></i></span><span class="ico"><span>↗</span></span>
+</a>
+
+<main>
+<!-- HERO + DIVE -->
+<div class="dive" id="about" data-mm="light">
+  <div class="stage" id="stage">
+    <div class="copy">
+      <p class="mono cap20">Dmytro Ponomarenko · Java Backend Engineer.</p>
+      <h1>Building systems.
+Not just APIs.</h1>
+      <p class="lead">Java backend engineer focused on maintainable architectures, financial systems and reliable integrations. Interested in technical leadership and architectural decision-making. Based in Dnipro, Ukraine.</p>
+      <div class="acts">
+        <a class="btn" href="#cases" data-odo aria-label="Explore engineering cases"><span class="t"><span data-odo-t>Explore</span></span><span class="conn"><i></i><i></i><i></i></span><span class="t"><span data-odo-t>cases</span></span><span class="ping"></span></a>
+        <button class="btn sec" id="print" data-odo aria-label="Print / Save PDF"><span class="t"><span data-odo-t>Print / Save PDF</span></span></button>
+      </div>
+    </div>
+    <figure class="fig" aria-label="Portrait of Dmytro Ponomarenko rendered out of the words of his stack">
+      <canvas id="ascii"></canvas>
+    </figure>
+    <a class="cue mono cap10" href="#experience"><span class="rings"><i></i><i></i><i></i></span><span>Scroll to dive in</span></a>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="est" data-mm="light"><span id="experience"></span><div class="est-in">
+  <div class="grid">
+    <div class="side c5">
+      <h2 class="h10">Engineering journey. Every role, on the record.</h2>
+      <p class="lead">From hospital workflow systems to banking microservices, AI-based backend services and a fintech modular monolith.</p>
+      <div>
+        <div class="big" id="big" aria-label="8+ years"><span id="bigN">8</span><span>+</span></div>
+        <div class="bigcap mono cap20" style="margin-top:24px"><span>years in engineering</span><span class="chip">Since Jul 2018</span></div>
+      </div>
+    </div>
+    <div class="c6r lcol">
+      <div class="ledger" data-print="exp"><div>
+        <div class="rule"><span></span></div>
+        <div class="blk"><div class="row b"><span>Experience</span><span style="margin-left:auto">Role log</span></div></div>
+        <div class="rule"><span></span></div>
+
+        <div class="blk" data-role data-file="001-fintech.md" data-period="Current project">
+          <div class="row g"><span>Role 001</span><i class="ld"></i><span><span class="now">Current project</span></span></div>
+          <div class="row b"><span class="ti">Java Backend Engineer — Fintech</span><i class="ld"></i><span>Fintech</span></div>
+          <p>Modular architecture, financial domain boundaries, payment integrations, requirements, planning and customer demonstrations.</p>
+          <div class="tg">Java 21 / Spring Boot / PostgreSQL / Redis / AWS RDS / AWS SQS / AWS ECS / AWS EC2</div>
+          <details><summary><span class="c">View details</span><span class="o">Hide details</span></summary><div class="det">
+            <h4>Project overview</h4><p>A fintech platform supporting financial operations and external payment integrations.</p>
+            <h4>My contributions</h4><ul><li>Designed and evolved a modular monolith with explicit domain boundaries and database schema isolation.</li><li>Developed financial functionality and integrated external payment and KYC providers.</li><li>Refactored components to reduce coupling between application areas.</li><li>Gathered requirements, planned technical work and conducted customer demonstrations.</li></ul>
+          </div></details>
+        </div>
+        <div class="rule"><span></span></div>
+
+        <div class="blk" data-role data-file="002-python-enterprise.md" data-period="Started May 2025">
+          <div class="row g"><span>Role 002</span><i class="ld"></i><span>Started May 2025</span></div>
+          <div class="row b"><span class="ti">Python Software Engineer</span><i class="ld"></i><span>Enterprise</span></div>
+          <p>Enterprise management system: Django, PostgreSQL, AWS, hierarchical RBAC and certification workflows.</p>
+          <details><summary><span class="c">View details</span><span class="o">Hide details</span></summary><div class="det">
+            <h4>Project overview</h4><p>An enterprise management platform with employee training and certification workflows.</p>
+            <h4>My contributions</h4><ul><li>Designed and developed backend functionality using Django and PostgreSQL.</li><li>Implemented hierarchical role-based access control.</li><li>Automated certification workflows and built employee administration tools.</li><li>Deployed application components on AWS.</li></ul>
+            <h4>Technology &amp; focus</h4><div class="tg" style="margin-top:0">Python / Django / PostgreSQL / AWS ECS / S3 / EC2</div>
+          </div></details>
+        </div>
+        <div class="rule"><span></span></div>
+
+        <div class="blk" data-role data-file="003-freelance-ai.md" data-period="Feb 2024 – May 2025">
+          <div class="row g"><span>Role 003</span><i class="ld"></i><span>Feb 2024 – May 2025</span></div>
+          <div class="row b"><span class="ti">Freelance Software Engineer</span><i class="ld"></i><span>AI services</span></div>
+          <p>AI-based backend services for document and image generation, data processing and AWS deployments.</p>
+          <details><summary><span class="c">View details</span><span class="o">Hide details</span></summary><div class="det">
+            <h4>Project overview</h4><p>Backend services integrating AI models for document and image generation.</p>
+            <h4>My contributions</h4><ul><li>Designed server-side architecture for AI integrations.</li><li>Developed backend modules for high-throughput data processing.</li><li>Deployed and optimized models on AWS infrastructure.</li></ul>
+            <h4>Technology &amp; focus</h4><div class="tg" style="margin-top:0">AI integration / AWS / Backend development</div>
+          </div></details>
+        </div>
+        <div class="rule"><span></span></div>
+
+        <div class="blk" data-role data-file="004-neobank-mustpay.md" data-period="Nov 2019 – Feb 2024 (full-time) · Nov 2024 – May 2025 (part-time)">
+          <div class="row g"><span>Role 004</span><i class="ld"></i><span>Nov 2019 – Feb 2024 · Full-time</span></div>
+          <div class="row g"><span></span><i class="ld"></i><span>Nov 2024 – May 2025 · Part-time</span></div>
+          <div class="row b"><span class="ti">Java Software Engineer — NEOBANK / MustPay</span><i class="ld"></i><span>Banking</span></div>
+          <p>Online banking microservices, KYC document recognition, CI/CD and performance improvements.</p>
+          <details><summary><span class="c">View details</span><span class="o">Hide details</span></summary><div class="det">
+            <h4>Project overview</h4><p>Online banking services supporting document generation and data management.</p>
+            <h4>My contributions</h4><ul><li>Built and maintained banking microservices.</li><li>Integrated image recognition models for KYC document analysis.</li><li>Contributed to CI/CD and improved code performance and infrastructure reliability.</li></ul>
+            <h4>Part-time project — Document Management System</h4><p>Developed backend and frontend functionality for a document management application.</p>
+            <ul><li>Built Spring Boot REST APIs for document creation and retrieval.</li><li>Implemented an Angular administration dashboard for managing and monitoring generated documents.</li></ul>
+            <h4>Technology &amp; focus</h4><div class="tg" style="margin-top:0">Java / Spring Boot / Angular / Microservices / KYC / CI/CD</div>
+          </div></details>
+        </div>
+        <div class="rule"><span></span></div>
+
+        <div class="blk" data-role data-file="005-electronic-hospital.md" data-period="Jul 2018 – Oct 2019">
+          <div class="row g"><span>Role 005</span><i class="ld"></i><span>Jul 2018 – Oct 2019</span></div>
+          <div class="row b"><span class="ti">Electronic Hospital</span><i class="ld"></i><span>Healthcare</span></div>
+          <p>Corporate web solutions for hospital workflows and backend data management.</p>
+          <details><summary><span class="c">View details</span><span class="o">Hide details</span></summary><div class="det">
+            <h4>Project overview</h4><p>Corporate web solutions for digitizing hospital workflows.</p>
+            <h4>My contributions</h4><ul><li>Developed web solutions to improve workflow digitization and data accessibility.</li><li>Improved information storage and backend data handling.</li></ul>
+            <h4>Technology &amp; focus</h4><div class="tg" style="margin-top:0">Web development / Backend development</div>
+          </div></details>
+        </div>
+        <div class="rule"><span></span></div>
+        <div class="blk"><div class="row b"><span>Total</span><i class="ld"></i><span>5 roles · since 2018</span></div></div>
+        <div class="rule"><span></span></div>
+      </div><div class="hi"></div><div class="sweep"><i></i></div></div>
+    </div>
+  </div>
+</div></section>
+
+
+<!-- CASES -->
+<section class="cases" id="cases" data-mm="dim">
+  <div class="bg" aria-hidden="true"><div><canvas id="field"></canvas></div></div>
+  <div class="grid">
+    <div class="head c5 rv">
+      <h2 class="h10">Decisions &amp; trade-offs.
+Selected engineering cases.</h2>
+      <p>Conceptual, anonymized examples of engineering work.</p>
+      <div class="filters mono" id="filters"></div>
+    </div>
+    <ul class="clist" id="projects"></ul>
+  </div>
+</section>
+
+<!-- STACK: full-screen IDE -->
+<div class="repo-sec" data-mm="dark"><div class="repo-hold" id="stack"><div class="repo-pin" id="rpin"><div class="repo-frame"><section class="repo" aria-label="Technology stack, presented as a code editor">
+  <div class="ide-bar">
+    <div class="seg" id="tabs"><button data-tab="stack">Stack</button><button data-tab="career">Career</button></div>
+    <span class="ttl">This is the actual toolkit.</span>
+    <div class="keys">
+      <button class="kbd" id="kJ" aria-label="Toggle terminal"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><rect x="1.5" y="2" width="9" height="8" rx="1"/><path d="m3.5 5 1.5 1.25-1.5 1.25M6.5 8h2"/></svg><b>⌘ J</b></button>
+      <button class="kbd" id="kK" aria-label="Search files"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><circle cx="5.25" cy="5.25" r="3.25"/><path d="m8 8 2.5 2.5"/></svg><b>⌘ K</b></button>
+    </div>
+  </div>
+  <div class="ide-body">
+    <div class="tree" id="tree"></div>
+    <div class="pane">
+      <div class="tabbar" id="crumb"></div>
+      <div class="editor"><pre class="code" id="code" tabindex="0"></pre><canvas class="mini" id="mini" aria-hidden="true"></canvas></div>
+      <div class="term" id="term"><div class="th">Terminal</div><div class="tb" id="tb"><div id="tout"></div><form id="tform"><span>~/dmytro-ponomarenko &gt;</span><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input" placeholder="try: ls, tree, cat README.md, whoami, help"></form></div></div>
+      <div class="palette" id="pal" hidden><input id="palIn" placeholder="Search files…" aria-label="Search files" autocomplete="off"><div id="palList"></div></div>
+    </div>
+  </div>
+  <div class="status"><span>⎇ main<i></i><span id="stL"></span></span><span id="stR"></span></div>
+  <div class="print-only" id="printSkills"></div>
+</section></div></div></div></div>
+
+
+<!-- EDUCATION -->
+<section class="edu" id="education" data-mm="light">
+  <div class="grid">
+    <div class="side c5 rv"><h2 class="h10">Education</h2></div>
+    <div class="c6r">
+      <div class="ledger" data-print><div>
+        <div class="rule"><span></span></div>
+        <div class="blk"><div class="row g"><span>001</span><i class="ld"></i><span>2016 – 2020</span></div><div class="row b"><span>Oles Honchar Dnipro National University</span></div><p style="margin-top:0">Faculty of Physics, Electronics and Computer Systems</p></div>
+        <div class="rule"><span></span></div>
+        <div class="blk"><div class="row g"><span>002</span><i class="ld"></i><span>2018</span></div><div class="row b"><span>World ORT</span></div><p style="margin-top:0">Professional programming — Java</p></div>
+        <div class="rule"><span></span></div>
+      </div><div class="hi"></div><div class="sweep"><i></i></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer data-mm="light">
+  <div class="grid foot-top">
+    <div class="c5 rv">
+      <h2 class="h10">Building systems.
+Not just APIs.</h2>
+      <a class="btn" href="https://www.linkedin.com/in/dmytro-ponomarenko-849b18192/" target="_blank" rel="noopener noreferrer" data-odo aria-label="Connect on LinkedIn"><span class="t"><span data-odo-t>Connect</span></span><span class="conn"><i></i><i></i><i></i></span><span class="t"><span data-odo-t>on LinkedIn</span></span><span class="ping"></span></a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Portfolio</h4><ul><li><a href="#experience">Experience</a></li><li><a href="#cases">Cases</a></li><li><a href="#stack">Stack</a></li><li><a href="#education">Education</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://www.linkedin.com/in/dmytro-ponomarenko-849b18192/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li><li>Dnipro, Ukraine</li></ul></div>
+    </div>
+  </div>
+  <div class="foot-bot mono"><span>© <span id="year"></span> Dmytro Ponomarenko</span><span class="grey">Engineering portfolio</span></div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=x=>x<0?0:x>1?1:x, sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const skills={'Core expertise':['Java','Spring Boot','PostgreSQL','REST APIs','System design','Modular architecture','Event-driven architecture','Monolithic architecture','Microservices'],'Commercial experience':['Python','Django','Angular','Redis','MongoDB','Hibernate','SQLAlchemy','RabbitMQ','AWS RDS','AWS SQS','AWS ECS','AWS EC2','AWS S3','AWS Lambda','DigitalOcean','Heroku','Docker','CI/CD'],'Currently exploring':['Kubernetes','AWS CDK','Spring Cloud','Distributed systems patterns']};
+const cases=[{type:'Architecture',file:'001-monolith-and-microservices.md',title:'Monolithic and microservice architectures',desc:'Commercial experience with both monolithic applications and distributed microservices.',decision:'Evaluate architecture against domain boundaries, deployment needs, scaling requirements and operational complexity. Monoliths simplify coordination; microservices enable independent deployment and scaling.',trade:'Distributed services introduce network failures, consistency challenges and operational overhead; monoliths require careful internal boundaries.'},{type:'Architecture',file:'002-modular-monolith.md',title:'Modular monolith',desc:'Domain isolation without premature distributed complexity.',decision:'Use explicit module boundaries and separate database schemas. Avoid cross-module database dependencies where possible.',trade:'Simpler deployment and transactions, but module boundaries require ongoing discipline.'},{type:'Architecture',file:'003-notification-domain.md',title:'Notification domain separation',desc:'Separate shared notification data from delivery infrastructure.',decision:'Extract shared domain and persistence contracts so back-office functionality does not depend on front-office delivery internals.',trade:'Improved dependency direction with additional module contracts to maintain.'},{type:'Integration',file:'004-event-driven-integrations.md',title:'Reliable event-driven integrations',desc:'Resilient payment integrations through asynchronous messaging and workload distribution.',decision:'Designed event-driven integration flows using provider adapters and message brokers. Queue incoming webhooks for asynchronous processing to decouple ingestion from business logic, reduce the risk of event loss, absorb traffic spikes and distribute processing workloads. Design for retries and idempotency.',trade:'Improved resilience and scalability at the cost of eventual consistency, messaging infrastructure and more complex error handling.'},{type:'Infrastructure',file:'005-infrastructure-as-code.md',title:'Infrastructure as code',desc:'Explore repeatable cloud deployments using AWS CDK.',decision:'Describe infrastructure in code and review deployment diffs before applying changes.',trade:'Reproducibility improves, while IAM and cloud cost management remain important.'},{type:'Infrastructure',file:'006-cloud-hosting.md',title:'Cloud hosting and application deployment',desc:'Experience with AWS, DigitalOcean and Heroku.',decision:'Worked with different cloud hosting platforms. Evaluate managed application hosting versus virtual machines and cloud services based on deployment simplicity, infrastructure control and workload needs.',trade:'Managed platforms reduce operational effort, while infrastructure-level services offer more control at the cost of additional maintenance.'}];
+const all=Object.values(skills).flat(), now=new Date();
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* cases + filters */
+const types=['All',...new Set(cases.map(c=>c.type))];
+$('#filters').innerHTML=types.map((t,i)=>`<button data-filter="${t}" class="${i?'':'active'}" aria-pressed="${!i}">${t}</button>`).join('');
+$('#projects').innerHTML=cases.map((c,i)=>`<li class="rv m${i%3}" data-type="${c.type}"><h3>${String(i+1).padStart(3,'0')} / ${c.title}<span class="chip">${c.type}</span></h3><p>${c.desc}</p><details><summary class="mono">Explore decision</summary><div class="det"><h4 class="mono">Approach</h4><p>${c.decision}</p><h4 class="mono">Trade-off</h4><p>${c.trade}</p></div></details></li>`).join('');
+$$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});$$('[data-type]').forEach(x=>x.hidden=b.dataset.filter!=='All'&&x.dataset.type!==b.dataset.filter);mini()});
+
+/* years since July 2018 */
+const months=(now.getFullYear()-2018)*12+(now.getMonth()-6), yrs=Math.max(1,Math.floor(months/12));
+$('#big').setAttribute('aria-label',yrs+'+ years');$('#bigN').textContent=yrs;
+$('#year').textContent=now.getFullYear();
+
+/* ================= IDE: the CV as a repository ================= */
+const slug=s=>s.toLowerCase().replace(/ /g,'-'), camel=s=>s.toLowerCase().replace(/ (\w)/g,(_,c)=>c.toUpperCase());
+const FS={};  /* path -> lines of raw text */
+Object.entries(skills).forEach(([k,v])=>FS['stack/'+slug(k)+'.ts']=[`// ${k} · ${v.length} items`,`export const ${camel(k)} = [`,...v.map(x=>`  "${x}",`),`] as const;`]);
+$$('[data-role]').forEach(b=>{const L=[`# ${b.querySelector('.ti').textContent}`,'',b.dataset.period,'',b.querySelector(':scope>p').textContent];
+  const tg=b.querySelector(':scope>.tg');if(tg)L.push('',`Stack: ${tg.textContent}`);
+  [...b.querySelector('.det').children].forEach(n=>{if(n.tagName==='H4')L.push('',`## ${n.textContent}`,'');else if(n.tagName==='UL')[...n.children].forEach(li=>L.push(`- ${li.textContent}`));else L.push(n.textContent)});
+  FS['experience/'+b.dataset.file]=L});
+cases.forEach(c=>FS['cases/'+c.file]=[`# ${c.title}`,'',`Type: \`${c.type}\``,'',c.desc,'','## Approach','',c.decision,'','## Trade-off','',c.trade]);
+FS['education.md']=['# Education','','## Oles Honchar Dnipro National University','','2016 – 2020','Faculty of Physics, Electronics and Computer Systems','','## World ORT','','2018','Professional programming — Java'];
+FS['README.md']=['# Dmytro Ponomarenko','','Java Backend Engineer · Dnipro, Ukraine','','Java backend engineer focused on maintainable architectures, financial systems and reliable integrations. Interested in technical leadership and architectural decision-making.','',...Object.entries(skills).flatMap(([k,v])=>[`## ${k}`,'',...v.map(x=>`- ${x}`),'']),'## In this repository','','- `stack/` — the toolkit, grouped by depth of experience','- `experience/` — **5 roles**, from 2018 to the current fintech project','- `cases/` — **6 engineering cases**: decisions and trade-offs','- `education.md`'];
+const order=['stack','experience','cases'];
+const paths=Object.keys(FS).sort((a,b)=>a.includes('/')===b.includes('/')?0:a.includes('/')?-1:1);
+const dirs=[...new Set(paths.filter(p=>p.includes('/')).map(p=>p.split('/')[0]))].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+const openDirs=new Set(['stack']);let cur='README.md';
+const ic={dir:'<svg viewBox="0 0 13 13" fill="none" stroke="currentColor"><path d="M1.5 3.5h3.5l1.25 1.5h5.25v5.5h-10z"/></svg>',md:'<svg viewBox="0 0 13 13" fill="none" stroke="currentColor"><path d="M3 1.5h5l2.5 2.5v7.5h-7.5z"/><path d="M5 7h3.5M5 9h3.5"/></svg>',ts:'<svg viewBox="0 0 13 13" fill="none" stroke="currentColor"><path d="m4.5 4-2.5 2.5 2.5 2.5M8.5 4l2.5 2.5-2.5 2.5"/></svg>',chev:'<svg class="chev" viewBox="0 0 9 9" fill="none" stroke="currentColor"><path d="m3 1.5 3 3-3 3"/></svg>'};
+const fbtn=(p,ind)=>`<button data-open="${p}" class="${p===cur?'active':''}" style="padding-left:${ind}px"><span class="nochev"></span>${p.endsWith('.ts')?ic.ts:ic.md}${p.split('/').pop()}</button>`;
+function renderTree(){$('#tree').innerHTML=dirs.map(d=>`<button data-dir="${d}" class="${openDirs.has(d)?'open':''}">${ic.chev}${ic.dir}${d}</button>`+(openDirs.has(d)?paths.filter(p=>p.startsWith(d+'/')).map(p=>fbtn(p,28)).join(''):'')).join('')+paths.filter(p=>!p.includes('/')).map(p=>fbtn(p,12)).join('')}
+function hl(l,ts){l=esc(l);
+  if(ts)return l.startsWith('//')?`<span class="c">${l}</span>`:l.replace(/([=\[\];,])/g,'<span class="p">$1</span>').replace(/^(export const)/,'<span class="k">$1</span>').replace(/(as const)/,'<span class="k">$1</span>');
+  if(/^#{1,3} /.test(l))return `<span class="h">${l}</span>`;
+  return l.replace(/^- /,'<span class="p">-</span> ').replace(/`([^`]+)`/g,'<span class="q">`$1`</span>').replace(/\*\*([^*]+)\*\*/g,'<b>**$1**</b>')}
+function openFile(p){if(!FS[p])return false;cur=p;const d=p.split('/');if(d.length>1)openDirs.add(d[0]);renderTree();
+  $('#crumb').innerHTML=(d.length>1?d[0]+' / ':'')+`<b>${d.pop()}</b>`;
+  const ts=p.endsWith('.ts');$('#code').innerHTML=FS[p].map(l=>`<span class="ln">${hl(l,ts)||' '}</span>`).join('');$('#code').scrollTop=0;
+  $$('#tabs button').forEach(b=>b.classList.toggle('active',(b.dataset.tab==='stack')===(p.startsWith('stack/')||p==='README.md')));
+  const m=$('#mini'),h=m.clientHeight||400,x=m.getContext('2d');m.width=64;m.height=h;x.fillStyle='rgba(255,255,255,.22)';FS[p].forEach((l,i)=>{if(l&&i*3<h)x.fillRect(8,10+i*3,Math.min(48,l.length*.42),1.5)});
+  return true}
+$('#tree').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dir){openDirs.has(b.dataset.dir)?openDirs.delete(b.dataset.dir):openDirs.add(b.dataset.dir);renderTree()}else openFile(b.dataset.open)};
+$('#tabs').onclick=e=>{const t=e.target.dataset.tab;if(!t)return;if(t==='stack'){openDirs.add('stack');openFile('stack/core-expertise.ts')}else{openDirs.add('experience');openDirs.add('cases');openFile('experience/001-fintech.md')}};
+$('#stL').textContent='Updated '+now.getFullYear();
+$('#stR').textContent=`${all.length} technologies · ${$$('[data-role]').length} roles · ${cases.length} cases`;
+openFile('README.md');
+/* terminal */
+const tout=$('#tout'),tin=$('#tin');
+const tprint=(cmd,out)=>{tout.insertAdjacentHTML('beforeend',`<div>~/dmytro-ponomarenko &gt; <span class="cmd">${esc(cmd)}</span></div>`+(out?`<pre>${esc(out)}</pre>`:''));$('#tb').scrollTop=1e6};
+const tree=()=>dirs.map(d=>d+'/\n'+paths.filter(p=>p.startsWith(d+'/')).map(p=>'  '+p.split('/')[1]).join('\n')).join('\n')+'\n'+paths.filter(p=>!p.includes('/')).join('\n');
+function run(raw){const [c,...a]=raw.trim().split(/\s+/),arg=(a[0]||'').replace(/^\.\//,'').replace(/\/$/,'');
+  if(!c)return;if(c==='clear'){tout.innerHTML='';return}
+  let o;
+  if(c==='help')o='ls [dir]   list files\ntree       show the whole repository\ncat <file> open a file in the editor\nwhoami     who is this\nstack      count the toolkit\nclear      clear the terminal';
+  else if(c==='whoami')o='Dmytro Ponomarenko — Java Backend Engineer · Dnipro, Ukraine';
+  else if(c==='stack')o=`${all.length} technologies · `+Object.entries(skills).map(([k,v])=>`${v.length} ${k.toLowerCase()}`).join(' · ');
+  else if(c==='tree')o=tree();
+  else if(c==='ls')o=!arg?dirs.map(d=>d+'/').concat(paths.filter(p=>!p.includes('/'))).join('   '):dirs.includes(arg)?paths.filter(p=>p.startsWith(arg+'/')).map(p=>p.split('/')[1]).join('\n'):`ls: ${arg}: no such directory`;
+  else if(c==='cat'||c==='open'){const hit=FS[arg]?arg:paths.find(p=>p.endsWith('/'+arg)||p.toLowerCase()===arg.toLowerCase());o=hit&&openFile(hit)?`opened ${hit} in the editor (${FS[hit].length} lines)`:`cat: ${arg||'?'}: no such file — try "tree"`}
+  else if(c==='git')o='On branch main\nnothing to commit, working tree clean';
+  else o=`command not found: ${c} — try "help"`;
+  tprint(raw,o)}
+tprint('whoami','Dmytro Ponomarenko — Java Backend Engineer · Dnipro, Ukraine');
+$('#tform').onsubmit=e=>{e.preventDefault();run(tin.value);tin.value=''};
+$('#tb').onclick=()=>{if(!getSelection().toString())tin.focus({preventScroll:true})};
+/* ⌘J / ⌘K */
+const pal=$('#pal'),palIn=$('#palIn');
+function palShow(v){pal.hidden=!v;if(v){palIn.value='';palFill();palIn.focus({preventScroll:true})}}
+function palFill(){const q=palIn.value.toLowerCase();$('#palList').innerHTML=paths.filter(p=>p.toLowerCase().includes(q)).slice(0,8).map(p=>`<button data-open="${p}">${p}</button>`).join('')}
+palIn.oninput=palFill;palIn.onkeydown=e=>{if(e.key==='Enter'){const b=$('#palList button');if(b){openFile(b.dataset.open);palShow(false)}}if(e.key==='Escape')palShow(false)};
+$('#palList').onclick=e=>{const b=e.target.closest('button');if(b){openFile(b.dataset.open);palShow(false)}};
+$('#kJ').onclick=()=>{$('#term').hidden=!$('#term').hidden};$('#kK').onclick=()=>palShow(pal.hidden);
+let ideOn=false;
+addEventListener('keydown',e=>{if(!ideOn||!(e.metaKey||e.ctrlKey))return;const k=e.key.toLowerCase();if(k==='j'){e.preventDefault();$('#kJ').click()}if(k==='k'){e.preventDefault();$('#kK').click()}});
+$('#printSkills').innerHTML='<h2>Technology stack</h2>'+Object.entries(skills).map(([k,v])=>`<h4>${k}</h4><p>${v.map(esc).join(' / ')}</p>`).join('');
+
+/* odometer hover letters */
+const G='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+$$('[data-odo]').forEach(el=>{(el.querySelector('[data-odo-t]')?[...el.querySelectorAll('[data-odo-t]')]:[el]).forEach(t=>{const s=t.textContent;let i=0;
+  t.innerHTML=`<span class="sr">${esc(s)}</span><span class="odo" aria-hidden="true">${[...s].map(ch=>ch===' '?'<i> </i>':`<i><b style="--i:${i++}">${[ch,...Array.from({length:4},()=>G[Math.random()*G.length|0]),ch].map(g=>`<span>${esc(g)}</span>`).join('')}</b></i>`).join('')}</span>`})});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* print */
+$('#print').onclick=()=>print();
+let closed=[],printing=false;
+addEventListener('beforeprint',()=>{closed=$$('details:not([open])');closed.forEach(d=>d.open=true);printing=true;layout();$('#bigN').textContent=yrs});
+addEventListener('afterprint',()=>{closed.forEach(d=>d.open=false);closed=[];printing=false;layout()});
+
+/* ledgers print themselves line by line as they scroll past a fixed line */
+const ledgers=$$('.ledger[data-print]').map(el=>({el,inner:el.firstElementChild,hi:el.querySelector('.hi'),sw:el.querySelector('.sweep'),cur:el.querySelector('.sweep i'),exp:el.dataset.print==='exp'}));
+const lh=el=>parseFloat(getComputedStyle(el).lineHeight)||24;
+function printTick(){
+  if(still||printing){ledgers.forEach(p=>{p.inner.style.maskImage=p.inner.style.webkitMaskImage=p.inner.style.clipPath=p.el.style.transform='';p.sw.style.opacity=p.hi.style.opacity=0});return}
+  ledgers.forEach(p=>{const rh=lh(p.el),H=p.el.offsetHeight,fix=p.exp&&pin;let q;
+    if(fix)q=Math.min(H,Math.max(lead,(S2-(est.getBoundingClientRect().top+scrollY)-ov)*RATE+lead));
+    else q=Math.min(H,Math.max(0,innerHeight*.82-p.el.getBoundingClientRect().top-(scrollY-S)));
+    /* whole lines only: the sheet feeds up steadily and each new line fades in as it clears the bar; nothing flashes */
+    const done=q>=H-1,n=Math.floor(q/rh),f=q/rh-n,y0=n*rh,y1=y0+rh,live=q>0&&(fix||!done);
+    p.el.style.transform=fix?`translateY(${(innerHeight-56-q).toFixed(1)}px)`:'';
+    const m=done?'':`linear-gradient(#000 ${y0}px,rgba(0,0,0,${(f*f).toFixed(3)}) ${y0}px,rgba(0,0,0,${(f*f).toFixed(3)}) ${y1}px,transparent ${y1}px)`;
+    p.inner.style.maskImage=p.inner.style.webkitMaskImage=m;p.inner.style.clipPath='';
+    p.hi.style.opacity=0;p.sw.style.opacity=live?1:0;p.sw.style.transform=`translateY(${q.toFixed(1)}px)`;
+    const t=(q/rh/6)%2;p.cur.style.left=`calc(1ch + ${(t<1?t:2-t).toFixed(4)}*(100% - 5ch))`;
+    if(p.exp)$('#bigN').textContent=Math.round(yrs*cl((q-(fix?lead:0))/Math.max(1,H-rh-(fix?lead:0))))})}
+$$('.ledger details').forEach(d=>d.addEventListener('toggle',()=>layout()));
+
+/* minimap */
+const mm=$('#mm'),mmC={light:'#f1eee7',dark:'#3a3a3a',dim:'#232323'};
+function mini(){const H=document.documentElement.scrollHeight;mm.querySelectorAll('i:not(.v)').forEach(n=>n.remove());
+  $$('[data-mm]').forEach(s=>{const i=document.createElement('i'),r=s.getBoundingClientRect();i.style.cssText=`top:${(r.top+scrollY)/H*100}%;height:${r.height/H*100}%;background:${mmC[s.dataset.mm]}`;mm.appendChild(i)});mmV()}
+function mmV(){const H=document.documentElement.scrollHeight,v=mm.querySelector('.v');v.style.top=scrollY/H*100+'%';v.style.height=Math.max(6,innerHeight/H*100)+'%'}
+
+/* ================= ASCII renderer: text whose brightness comes from a photo (or a drifting field) ================= */
+/* silhouette of head + shoulders, in portrait-normalised coordinates */
+const SIL=[[.385,.075],[.47,.045],[.56,.05],[.65,.085],[.72,.14],[.765,.21],[.785,.29],[.8,.37],[.805,.45],[.8,.53],[.78,.6],[.75,.67],[.7,.735],[.62,.79],[.6,.84],[.66,.885],[.8,.93],[.93,.97],[1,1],[0,1],[0,.86],[.1,.8],[.2,.755],[.225,.7],[.215,.62],[.2,.55],[.165,.52],[.135,.45],[.13,.37],[.155,.33],[.185,.335],[.19,.27],[.215,.19],[.27,.125],[.33,.09]];
+function Ascii(cv,opt){
+  const ctx=cv.getContext('2d'),FS=opt.fs||10,CH=FS+1,L=16,T=opt.text,gl=new Map(),GL='0123456789#@*+XZ';
+  let W=0,H=0,cw=6,cols=0,rows=0,map=null,pc=0,pr=0,t0=performance.now(),mx=-1e5,my=-1e5,last=0,on=true,dirty=true,fr=0;
+  function size(){
+    const r=cv.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(!W||!H)return;
+    cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);
+    ctx.font=`700 ${FS}px "Geist Mono",ui-monospace,Menlo,monospace`;ctx.textBaseline='top';try{ctx.fontKerning='none'}catch{}
+    cw=ctx.measureText('MMMMMMMMMMMMMMMMMMMM').width/20;cols=Math.ceil(W/cw);rows=Math.ceil(H/CH);
+    const im=opt.img;
+    if(im&&im.complete&&im.naturalWidth){
+      pr=Math.round(rows*.95);pc=Math.min(cols,Math.round(pr*CH*(im.naturalWidth/im.naturalHeight)/cw));
+      const o=document.createElement('canvas');o.width=pc;o.height=pr;const x=o.getContext('2d',{willReadFrequently:true});
+      x.imageSmoothingQuality='high';x.drawImage(im,0,0,pc,pr);const px=x.getImageData(0,0,pc,pr).data;
+      x.clearRect(0,0,pc,pr);x.beginPath();SIL.forEach((p,i)=>i?x.lineTo(p[0]*pc,p[1]*pr):x.moveTo(p[0]*pc,p[1]*pr));x.closePath();x.fill();const mk=x.getImageData(0,0,pc,pr).data;
+      const lum=new Float32Array(pc*pr);for(let i=0;i<pc*pr;i++)lum[i]=(px[i*4]*.3+px[i*4+1]*.59+px[i*4+2]*.11)/255;
+      map=new Float32Array(pc*pr);
+      for(let y=0;y<pr;y++)for(let i=0;i<pc;i++){const k=y*pc+i;let s=0,n=0;
+        for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const xx=i+a,yy=y+b;if(xx>=0&&xx<pc&&yy>=0&&yy<pr){s+=lum[yy*pc+xx];n++}}
+        let l=lum[k]+.9*(lum[k]-s/n);                      /* unsharp: keep nose, lips, glasses edges */
+        l=Math.pow(cl((l-.05)/.86),1.3);                    /* skin keeps its shading instead of clipping to white */
+        if(y/pr>.8)l=Math.max(l,.16);                       /* dark t-shirt still reads as a silhouette */
+        map[k]=l*mk[k*4+3]/255}
+    }
+    dirty=true;draw()
+  }
+  function draw(){
+    if(!W)return;const now=performance.now(),t=(now-t0)/1000;fr++;
+    const tk=opt.take?opt.take():0,desk=W>=1024&&opt.split,cl0=desk?Math.max(0,Math.floor((1-tk)*.505*W/cw)-1):0;
+    const cx=desk?.752+(.5-.752)*tk:.5,c0=Math.round(cx*cols-pc/2),r0=rows-pr,rev=still?1e9:fr*4,n=cols-cl0,out=Array.from({length:L},()=>[]);
+    if(!still)for(let k=0;k<(map?14:6);k++)gl.set((Math.random()*rows|0)*4096+(cl0+Math.random()*n|0),{g:GL[Math.random()*GL.length|0],u:now+120+Math.random()*900});
+    const lev=new Int8Array(n),chr=new Array(n);
+    for(let r=0;r<rows&&r<=rev;r++){const off=(r*37)%T.length,scan=rev-r<1.5?.3:0;let mask=0;
+      for(let c=cl0;c<cols;c++){let g=T[(off+c)%T.length];const j=c-cl0;if(g===' '){lev[j]=-1;continue}let v;
+        if(map){const x=c-c0,y=r-r0;v=x>=0&&x<pc&&y>=0&&y<pr?map[y*pc+x]:0}
+        else{const w=.5+.5*Math.sin(c*.03-t*.28+2*Math.sin(r*.07+t*.11));v=w*w*w*w*.5*Math.min(1,c/cols*1.6)}
+        if(v>0)v*=.9+.1*Math.sin(t*1.7+r*.41+c*.06);
+        const dx=c*cw-mx,dy=r*CH-my,dm=dx*dx+dy*dy;if(dm<16900)v+=.25*(1-dm/16900);
+        const q=gl.get(r*4096+c);if(q){if(q.u<now)gl.delete(r*4096+c);else{g=q.g;v=v*1.2+.08}}
+        const lv=Math.min(L-1,Math.floor(Math.min(1,v+scan)*L));lev[j]=lv;chr[j]=g;mask|=1<<lv}
+      for(let q=0;q<L;q++)if(mask&1<<q){let s='';for(let j=0;j<n;j++)s+=lev[j]===q?chr[j]:' ';out[q].push(s,r)}}
+    ctx.clearRect(0,0,W,H);const x0=cl0*cw;
+    out.forEach((b,q)=>{if(!b.length)return;ctx.fillStyle=`rgba(255,255,255,${q===0?.085:.13+.87*Math.pow(q/(L-1),.85)})`;for(let k=0;k<b.length;k+=2)ctx.fillText(b[k],x0,b[k+1]*CH+1)})
+  }
+  function loop(now){if(on&&(dirty||now-last>90)){last=now;dirty=false;draw()}requestAnimationFrame(loop)}
+  const host=cv.parentElement;
+  host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*(W/r.width);my=(e.clientY-r.top)*(H/r.height)});
+  host.addEventListener('pointerleave',()=>{mx=my=-1e5});
+  new IntersectionObserver(e=>on=e[0].isIntersecting).observe(host);
+  let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(size,80)}).observe(host);
+  if(opt.img&&!opt.img.complete)opt.img.addEventListener('load',size);
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(size);
+  size();if(!still)requestAnimationFrame(loop);
+  return{kick(){dirty=true;if(still)draw()},set on(v){on=v}}
+}
+const face=new Image();face.src='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QN2RXhpZgAATU0AKgAAAAgACAEPAAIAAAAFAAAAbgEQAAIAAAAKAAAAdAEaAAUAAAABAAAAfgEbAAUAAAABAAAAhgEoAAMAAAABAAIAAAExAAIAAAAdAAAAjgEyAAIAAAAUAAAArIdpAAQAAAABAAAAwAAAAABTT05ZAABJTENFLTY0MDAAAAABLAAAAAEAAAEsAAAAAUFkb2JlIExpZ2h0cm9vbSAxMS40LjAgKGlPUykAADIwMjY6MDc6MTIgMTQ6MDk6MDIAACiCmgAFAAAAAQAAAqaCnQAFAAAAAQAAAq6IIgADAAAAAQABAACIJwADAAAAAQCgAACIMAADAAAAAQACAACIMgAEAAAAAQAAAKCQAAAHAAAABDAyMzGQAwACAAAAFAAAAraQBAACAAAAFAAAAsqQEAACAAAABwAAAt6QEQACAAAABwAAAuaQEgACAAAABwAAAu6SAQAKAAAAAQAAAvaSAgAFAAAAAQAAAv6SAwAKAAAAAQAAAwaSBAAKAAAAAQAAAw6SBQAFAAAAAQAAAxaSBwADAAAAAQAFAACSCAADAAAAAQAAAACSCQADAAAAAQANAACSCgAFAAAAAQAAAx6gAQADAAAAAQABAACgAgAEAAAAAQAAAPCgAwAEAAAAAQAAASyiDgAFAAAAAQAAAyaiDwAFAAAAAQAAAy6iEAADAAAAAQADAACjAAAHAAAAAQMAAACjAQAHAAAAAQEAAACkAQADAAAAAQAAAACkAgADAAAAAQABAACkAwADAAAAAQAAAACkBAAFAAAAAQAAAzakBQADAAAAAQA0AACkBgADAAAAAQAAAACkCAADAAAAAQAAAACkCQADAAAAAQAAAACkCgADAAAAAQAAAACkMgAFAAAABAAAAz6kNAACAAAAEAAAA14AAAAAAAAAAQAAAKAAAAA/AAAACjIwMjY6MDc6MTEgMjM6Mzk6NTUAMjAyNjowNzoxMSAyMzozOTo1NQArMDM6MDAAACswMjowMAAAKzAyOjAwAAAAAGAhAAANIQABGNMAADThAAAGiQAAAUAAAAAAAAAAAQAAANkAAACAAAAAIwAAAAEAYg8PAAAJ1QBiDw8AAAnVAAAAAQAAAAEAAAAjAAAAAQAAACMAAAABAAAACQAAAAUAAAAJAAAABUUgMzVtbSBGMS44IE9TUwD/4QpraHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLwA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/PiA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIgeG1sbnM6YXV4PSJodHRwOi8vbnMuYWRvYmUuY29tL2V4aWYvMS4wL2F1eC8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1wOkNyZWF0ZURhdGU9IjIwMjYtMDctMTFUMjM6Mzk6NTUrMDI6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDI2LTA3LTEyVDE0OjA5OjAyIiBhdXg6TGVucz0iRSAzNW1tIEYxLjggT1NTIiBhdXg6TGVuc0luZm89IjM1LzEgMzUvMSA5LzUgOS81IiBwaG90b3Nob3A6RGF0ZUNyZWF0ZWQ9IjIwMjYtMDctMTFUMjM6Mzk6NTUrMDI6MDAiLz4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8P3hwYWNrZXQgZW5kPSJ3Ij8+AP/tAIJQaG90b3Nob3AgMy4wADhCSU0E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';
+const words='MODULAR MONOLITH·EXPLICIT DOMAIN BOUNDARIES·SCHEMA ISOLATION·JAVA 21·SPRING BOOT·POSTGRESQL·REDIS·AWS SQS·PAYMENT INTEGRATIONS·KYC PROVIDERS·WEBHOOKS QUEUED·RETRIES AND IDEMPOTENCY·EVENT-DRIVEN·MICROSERVICES·BUILDING SYSTEMS NOT JUST APIS·';
+let T=0;                                                   /* dive progress 0..1 */
+const portrait=Ascii($('#ascii'),{img:face,text:words,split:true,take:()=>sm(T/.34)});
+Ascii($('#field'),{fs:13,text:'EVERY DECISION HAS A TRADE-OFF · DOMAIN BOUNDARIES · DEPLOYMENT NEEDS · SCALING REQUIREMENTS · OPERATIONAL COMPLEXITY · EVENTUAL CONSISTENCY · RETRIES · IDEMPOTENCY · '});
+
+/* the editor arrives as a framed window, grows to fill the screen, holds, and shrinks back on the way out */
+const hold=$('#stack'),rpin=$('#rpin'),eio=x=>x<.5?2*x*x:1-(2-2*x)*(2-2*x)/2;
+function repoTick(){
+  if(still||printing){rpin.style.transform='';return}
+  const hr=hold.getBoundingClientRect(),lag=scrollY-S,r={top:hr.top+lag,bottom:hr.bottom+lag},ih=innerHeight,iw=root.clientWidth,s0=(iw-2*parseFloat(getComputedStyle(root).getPropertyValue('--px')))/(iw+16),out=(ih+8-r.bottom)/ih;
+  const k=out>0?1-eio(cl(out*1.75)):eio(cl((1-r.top/ih-.3)/.7)),full=k>.999;
+  rpin.style.transformOrigin=out>0?'50% 100%':'50% 0';rpin.style.transform=full?'none':`scale(${(s0+(1-s0)*k).toFixed(5)})`;
+  rpin.classList.toggle('bleed',full);
+  const on=out>0?r.bottom>ih*.35:k>.5;if(on!==ideOn){ideOn=on;document.body.classList.toggle('ide-on',on);if(!on)palShow(false)}}
+
+/* scroll driver: everything is driven by an eased copy of the scroll position, so wheel steps never show */
+function hole(){const x=cl((T-.4)/.58);return 1.04*x*x*(3-2*x)*(.35+.65*x)}        /* radius of the opening, in half-diagonals */
+const dive=$('.dive'),stage=$('#stage'),asc=$('#ascii'),est=$('.est'),led=ledgers.find(p=>p.exp),root=document.documentElement;
+const RATE=.55;                                             /* sheet travel per pixel of scroll */
+let S=scrollY,S2=scrollY,pin=false,ov=0,lead=0,tick=0;
+function layout(){
+  pin=innerWidth>=1024&&!still&&!printing;root.classList.toggle('pin',pin);
+  if(pin){const ih=innerHeight;lead=6*lh(led.el);ov=Math.max(0,Math.round(dive.offsetHeight-.7*ih));   /* the pinned section already sits under the stage when the opening starts */
+    est.style.marginTop=-ov+'px';est.style.height=Math.round(ov+ih+Math.max(0,led.el.offsetHeight-lead)/RATE+ih*.45)+'px';$('#experience').style.top=ov+2+'px'}
+  else{est.style.marginTop=est.style.height=$('#experience').style.top='';ov=lead=0}
+  mini();update();kick()}
+function update(){
+  const ih=innerHeight,span=dive.offsetHeight-ih;
+  T=pin&&span>0?cl((S-dive.offsetTop)/span):0;stage.style.setProperty('--a',sm(T/.34).toFixed(4));
+  const B=sm((T-.4)/.6);asc.style.opacity='';asc.style.transform=B?`scale(${(1+B*.08).toFixed(4)})`:'';
+  const W=stage.offsetWidth,H=stage.offsetHeight,cy=H*.46,R=pin?hole()*Math.hypot(W/2,H-cy):0;
+  stage.style.clipPath=R>0&&T<1?`path(evenodd,"M0 0H${W}V${H}H0ZM${W/2-R} ${cy}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z")`:'';
+  stage.style.visibility=pin&&T>=1?'hidden':'';
+  portrait.kick();portrait.on=T<1;
+  printTick();repoTick();mmV()}
+function frame(){tick=0;const d=scrollY-S;S=Math.abs(d)<.5?scrollY:S+d*.085;const e=S-S2;S2=Math.abs(e)<.3?S:S2+e*.12;update();if(S!==scrollY||S2!==S)tick=requestAnimationFrame(frame)}
+function kick(){if(still||printing){S=S2=scrollY;update()}else if(!tick)tick=requestAnimationFrame(frame)}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(layout);layout();
+</script>
+</body>
+</html>
