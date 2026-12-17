@@ -1,0 +1,16 @@
+/* Motion enhances the document; content stays visible without JavaScript. */
+body,header,article,button,.tag,.architecture-demo{transition:background-color .3s,color .3s,border-color .3s}
+.scroll-progress{position:fixed;inset:0 0 auto;height:2px;z-index:10;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.timeline{position:relative}.timeline:after{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(var(--timeline-progress,0));transform-origin:top;pointer-events:none}
+.timeline article,#projects article{position:relative;isolation:isolate}
+.timeline article:after,#projects article:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;background:radial-gradient(280px circle at var(--spot-x,50%) var(--spot-y,50%),color-mix(in srgb,var(--accent) 9%,transparent),transparent 75%);transition:opacity .2s}
+@media(hover:hover) and (pointer:fine){.timeline article:hover:after,#projects article:hover:after{opacity:1}}
+.experience-stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin:0 0 24px;color:var(--muted);font-size:12px}.experience-stats strong{font:20px/1.3 monospace;color:var(--accent);font-variant-numeric:tabular-nums;display:inline-block;min-width:2ch;margin-right:6px}
+.hero .architecture-demo{isolation:isolate;overflow:hidden}.telemetry{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.12;pointer-events:none;transform:translate(var(--parallax-x,0px),var(--parallax-y,0px))}.telemetry path{fill:none;stroke:var(--accent);stroke-width:1}.telemetry .telemetry-trace{stroke-dasharray:12 300;animation:telemetry-scan 9s linear infinite}
+@keyframes telemetry-scan{to{stroke-dashoffset:-624}}
+.motion-idle .architecture-pulse,.motion-idle .telemetry-trace,.motion-paused .architecture-pulse,.motion-paused .telemetry-trace{animation-play-state:paused}
+.motion-control{font-size:11px;padding:5px 8px;margin-top:8px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.telemetry{transform:none}}
+@media print{*,*:before,*:after{animation:none!important;transition:none!important}.scroll-progress,.telemetry,.motion-control,.timeline:after{display:none!important}.timeline article:after,#projects article:after{display:none}.reveal-target{opacity:1!important;transform:none!important}details{height:auto!important;overflow:visible!important}.experience-stats strong{color:#16644f}}
+
+@media print{#projects article[hidden]{display:block!important}}
