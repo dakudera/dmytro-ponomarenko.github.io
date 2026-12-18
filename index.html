@@ -609,7 +609,7 @@ function mmV(){const H=document.documentElement.scrollHeight,v=mm.querySelector(
 const SIL=[[.385,.075],[.47,.045],[.56,.05],[.65,.085],[.72,.14],[.765,.21],[.785,.29],[.8,.37],[.805,.45],[.8,.53],[.78,.6],[.75,.67],[.7,.735],[.62,.79],[.6,.84],[.66,.885],[.8,.93],[.93,.97],[1,1],[0,1],[0,.86],[.1,.8],[.2,.755],[.225,.7],[.215,.62],[.2,.55],[.165,.52],[.135,.45],[.13,.37],[.155,.33],[.185,.335],[.19,.27],[.215,.19],[.27,.125],[.33,.09]];
 function Ascii(cv,opt){
   const ctx=cv.getContext('2d'),FS=opt.fs||10,CH=FS+1,L=16,T=opt.text,gl=new Map(),GL='0123456789#@*+XZ';
-  let W=0,H=0,cw=6,cols=0,rows=0,map=null,pc=0,pr=0,t0=performance.now(),mx=-1e5,my=-1e5,last=0,on=true,dirty=true,fr=0;
+  let W=0,H=0,cw=6,cols=0,rows=0,map=null,pc=0,pr=0,t0=performance.now(),mx=-1e5,my=-1e5,last=t0,on=true,dirty=true,glBudget=0,reveal=0;
   function size(){
     const r=cv.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(!W||!H)return;
     cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);
@@ -633,14 +633,18 @@ function Ascii(cv,opt){
     dirty=true;draw()
   }
   function draw(){
-    if(!W)return;const now=performance.now(),t=(now-t0)/1000;fr++;
+    if(!W)return;const now=performance.now(),t=(now-t0)/1000,dt=Math.min(50,Math.max(0,now-last));last=now;reveal+=dt*40/90;
     const tk=opt.take?opt.take():0,desk=W>=1024&&opt.split,cl0=desk?Math.max(0,Math.floor((1-tk)*.505*W/cw)-1):0;
-    const cx=desk?.752+(.5-.752)*tk:.5,c0=Math.round(cx*cols-pc/2),r0=rows-pr,rev=still?1e9:fr*4,n=cols-cl0,out=Array.from({length:L},()=>[]);
-    if(!still)for(let k=0;k<(map?14:6);k++)gl.set((Math.random()*rows|0)*4096+(cl0+Math.random()*n|0),{g:GL[Math.random()*GL.length|0],u:now+120+Math.random()*900});
+    const cx=desk?.752+(.5-.752)*tk:.5,c0=cx*cols-pc/2,r0=rows-pr,rev=still?1e9:reveal,n=cols-cl0,out=Array.from({length:L},()=>[]);
+    // Keep glitch density independent of the display refresh rate.
+    if(!still)glBudget+=dt*(map?14:6)/90;
+    const glitches=Math.floor(glBudget);glBudget-=glitches;
+    for(let k=0;k<glitches;k++)gl.set((Math.random()*rows|0)*4096+(cl0+Math.random()*n|0),{g:GL[Math.random()*GL.length|0],u:now+120+Math.random()*900});
     const lev=new Int8Array(n),chr=new Array(n);
     for(let r=0;r<rows&&r<=rev;r++){const off=(r*37)%T.length,scan=rev-r<1.5?.3:0;let mask=0;
       for(let c=cl0;c<cols;c++){let g=T[(off+c)%T.length];const j=c-cl0;if(g===' '){lev[j]=-1;continue}let v;
-        if(map){const x=c-c0,y=r-r0;v=x>=0&&x<pc&&y>=0&&y<pr?map[y*pc+x]:0}
+        if(map){const x=c-c0,y=r-r0;const x0=Math.floor(x),mix=x-x0;
+          const a=x0>=0&&x0<pc&&y>=0&&y<pr?map[y*pc+x0]:0,b=x0+1>=0&&x0+1<pc&&y>=0&&y<pr?map[y*pc+x0+1]:0;v=a+(b-a)*mix}
         else{const w=.5+.5*Math.sin(c*.03-t*.28+2*Math.sin(r*.07+t*.11));v=w*w*w*w*.5*Math.min(1,c/cols*1.6)}
         if(v>0)v*=.9+.1*Math.sin(t*1.7+r*.41+c*.06);
         const dx=c*cw-mx,dy=r*CH-my,dm=dx*dx+dy*dy;if(dm<16900)v+=.25*(1-dm/16900);
@@ -650,7 +654,8 @@ function Ascii(cv,opt){
     ctx.clearRect(0,0,W,H);const x0=cl0*cw;
     out.forEach((b,q)=>{if(!b.length)return;ctx.fillStyle=`rgba(255,255,255,${q===0?.085:.13+.87*Math.pow(q/(L-1),.85)})`;for(let k=0;k<b.length;k+=2)ctx.fillText(b[k],x0,b[k+1]*CH+1)})
   }
-  function loop(now){if(on&&(dirty||now-last>90)){last=now;dirty=false;draw()}requestAnimationFrame(loop)}
+  // Draw with the display; reset the clock while hidden to avoid catch-up bursts.
+  function loop(now){if(on&&!document.hidden&&!printing){dirty=false;draw()}else last=now;requestAnimationFrame(loop)}
   const host=cv.parentElement;
   host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*(W/r.width);my=(e.clientY-r.top)*(H/r.height)});
   host.addEventListener('pointerleave',()=>{mx=my=-1e5});
